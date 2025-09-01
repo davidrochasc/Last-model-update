@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>City Intro + Mask Slideshow (1:1)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <section class="panel controls">
+      <h1>Gerador de Vídeo (1:1)</h1>
+      <form id="controlsForm">
+        <div class="row">
+          <label for="cityInput">Cidade</label>
+          <input id="cityInput" name="city" type="text" placeholder="Milão 🇮🇹" value="Milão 🇮🇹" required />
+        </div>
+        <div class="row">
+          <label for="speedInput">Velocidade do slideshow (ms por foto)</label>
+          <input id="speedInput" name="speed" type="number" min="10" step="10" value="100" />
+        </div>
+        <div class="row two">
+          <div>
+            <label for="liftSec">Entrada do nome (surgir de baixo)</label>
+            <input id="liftSec" type="number" value="1.0" />
+          </div>
+          <div>
+            <label for="holdWhite">Pausa a branco (s)</label>
+            <input id="holdWhite" type="number" value="0.5" />
+          </div>
+        </div>
+        <div class="row two">
+          <div>
+            <label for="maskSlide">Slideshow na palavra (s)</label>
+            <input id="maskSlide" type="number" value="1.0" />
+          </div>
+          <div>
+            <label for="transitionSec">Transição p/ fullscreen (s)</label>
+            <input id="transitionSec" type="number" value="0.8" />
+          </div>
+        </div>
+        <div class="row two">
+          <div>
+            <label for="totalSec">Duração total (s)</label>
+            <input id="totalSec" type="number" value="10" />
+          </div>
+          <div>
+            <label for="finalFade">Fade final (s)</label>
+            <input id="finalFade" type="number" value="1.2" />
+          </div>
+        </div>
+        <div class="row file-row">
+          <label for="fileInput">Seleciona fotos</label>
+          <input id="fileInput" type="file" accept="image/*" multiple />
+        </div>
+        <div class="row">
+          <label><input type="checkbox" id="recordToggle" checked /> Gravar vídeo</label>
+        </div>
+        <div class="actions">
+          <button type="submit" id="btnStart">Gerar</button>
+          <button type="button" id="btnStop" class="ghost">Parar</button>
+        </div>
+      </form>
+      <div class="downloads">
+        <a id="downloadLink" class="hidden" download="cidade_slideshow.webm">⬇️ Descarregar vídeo</a>
+      </div>
+    </section>
+    <section class="panel stage">
+      <canvas id="stage" width="1080" height="1080"></canvas>
+    </section>
+  </main>
+  <footer class="credits">
+    Sequência: fundo preto → nome entra → pausa branco → slideshow dentro da palavra →
+    revelação do centro para fullscreen → slideshow fullscreen → fade para preto (loop). Formato 1:1.
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
